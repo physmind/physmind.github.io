@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="PhysMind turns video into a reusable executable physical world without task-specific training.">
+    <meta name="theme-color" content="#f7f9f7">
+    <title>PhysMind: From Video to Executable Worlds for Training-Free Physical Reasoning</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23172437'/%3E%3Cpath d='M18 48V16h16c9 0 14 5 14 13S43 42 34 42h-7v6H18zm9-15h7c3 0 5-1 5-4s-2-4-5-4h-7v8z' fill='%23f7f9f7'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/styles/main.css">
+    <script src="src/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="PhysMind home">PhysMind</a>
+      <nav aria-label="Primary navigation">
+        <a href="#abstract">Abstract</a>
+        <a href="#rollout">Rollout</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#results">Results</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero section-shell" id="top" aria-labelledby="page-title">
+        <p class="eyebrow">Training-Free Physical Reasoning</p>
+        <h1 id="page-title">
+          <span class="title-line"><span class="title-accent">PhysMind:</span> From Video to Executable Worlds</span>
+          <span class="title-line">for Training-Free Physical Reasoning</span>
+        </h1>
+        <p class="authors">Anonymous Submission</p>
+        <nav class="project-links" aria-label="Project resources">
+          <a class="project-link project-link-paper" href="" aria-disabled="true" tabindex="-1" title="Link coming soon">
+            <img class="project-link-icon project-link-icon-paper" src="public/assets/icons/paper.svg" alt="" aria-hidden="true" width="12" height="16">
+            <span>Paper</span>
+          </a>
+          <a class="project-link project-link-github" href="" aria-disabled="true" tabindex="-1" title="Link coming soon">
+            <img class="project-link-icon project-link-icon-github" src="public/assets/icons/github.svg" alt="" aria-hidden="true" width="16" height="16">
+            <span>GitHub</span>
+          </a>
+          <a class="project-link project-link-arxiv" href="" aria-disabled="true" tabindex="-1" title="Link coming soon">
+            <span class="project-link-icon project-link-icon-arxiv" aria-hidden="true"></span>
+            <span>arXiv</span>
+          </a>
+        </nav>
+        <dl class="result-strip" aria-label="Main improvements reported in the paper">
+          <div>
+            <dt>CLEVRER</dt>
+            <dd><strong>+38.23</strong><span>points over direct CoT</span></dd>
+          </div>
+          <div>
+            <dt>Physion++</dt>
+            <dd><strong>+8.08</strong><span>points over direct CoT</span></dd>
+          </div>
+          <div>
+            <dt>Counterfactual</dt>
+            <dd><strong>+19.25</strong><span>points over GPT-5.5</span></dd>
+          </div>
+        </dl>
+      </section>
+
+      <div class="figure-section section-shell">
+        <figure class="paper-figure">
+          <button class="figure-open" type="button" data-image="public/assets/images/1_teaser.png" aria-label="Open image at full size">
+            <img src="public/assets/images/1_teaser.png" alt="Comparison between direct VLM reasoning and PhysMind counterfactual execution after removing a sphere." width="4049" height="1535">
+          </button>
+          <figcaption>PhysMind converts video into a reusable executable world. In this example, direct CoT reasoning predicts unsupported collisions after the sphere is removed. PhysMind instead edits the reconstructed world, executes the counterfactual rollout, and grounds its answer in the resulting collision events.</figcaption>
+        </figure>
+      </div>
+
+      <section class="abstract section-shell text-section" id="abstract" aria-labelledby="abstract-title">
+        <div class="section-heading">
+          <p class="section-index">Paper</p>
+          <h2 id="abstract-title">Abstract</h2>
+        </div>
+        <p>Reliable physical reasoning from video requires understanding how objects move, interact, and respond to interventions. Existing vision-language models (VLMs) often struggle to interpret these dynamics and reason reliably about future and counterfactual outcomes. We introduce <strong>PhysMind</strong>, a <strong>training-free agentic framework</strong> that constructs <strong>one reusable, question-agnostic executable world per video</strong>. PhysMind recovers a temporally consistent dynamic scene through object segmentation, mesh reconstruction, and 6D pose tracking, then fits <strong>analytic continuous-time dynamics</strong> and latent physical parameters without unrolling a time-stepped simulator. Given a question, it inspects, continues, or edits the world and answers from the resulting trajectories and interactions. Relative to direct chain-of-thought (CoT) reasoning with the same VLM, PhysMind improves accuracy by <strong>38.23 points on CLEVRER</strong> and <strong>8.08 points on Physion++</strong>. On counterfactual questions, it exceeds the strongest evaluated VLM baseline, GPT-5.5, by <strong>19.25 points</strong>.</p>
+      </section>
+
+      <section class="rollout section-shell" id="rollout" aria-labelledby="rollout-title">
+        <div class="section-heading section-heading-wide">
+          <p class="section-index">CLEVRER &amp; Physion++</p>
+          <h2 id="rollout-title">Qualitative Case Studies</h2>
+          <p>PhysMind recovers a temporally consistent dynamic scene from each video, then fits and executes the recovered dynamics. Given a question, it inspects, continues, or edits the world.</p>
+        </div>
+        <div class="media-legend" aria-hidden="true">
+          <span>Original Video</span>
+          <span>Dynamic Scene Reconstruction</span>
+          <span>Query-Conditioned Physical Rollout</span>
+        </div>
+        <div id="scene-list" class="scene-list" aria-live="polite" aria-busy="true"></div>
+      </section>
+
+      <section class="methodology section-shell" id="methodology" aria-labelledby="methodology-title">
+        <div class="section-heading section-heading-wide">
+          <h2 id="methodology-title">Overview of PhysMind</h2>
+          <p>PhysMind proceeds through two sequential stages: dynamic scene reconstruction recovers temporally consistent geometry and motion, after which executable physical world modeling fits and executes the recovered dynamics.</p>
+        </div>
+        <figure class="paper-figure">
+          <button class="figure-open" type="button" data-image="public/assets/images/2_overview.png" aria-label="Open image at full size">
+            <img src="public/assets/images/2_overview.png" alt="Overview of dynamic scene reconstruction and executable physical world modeling in PhysMind." width="4049" height="2008" loading="lazy">
+          </button>
+          <figcaption>Dynamic scene reconstruction recovers object tracks, conditioned meshes, and aligned 6D pose trajectories, with the VLM selecting scene-dependent constraints and tools. Executable physical world modeling fits analytic continuous-time dynamics, supports query-conditioned inspection and intervention, and grounds the final answer in execution artifacts.</figcaption>
+        </figure>
+        <div class="method-notes">
+          <article>
+            <h3>Dynamic Scene Reconstruction</h3>
+            <p>Dynamic scene reconstruction estimates persistent identities, canonical geometry, and time-varying poses in a shared 3D coordinate system.</p>
+          </article>
+          <article>
+            <h3>Executable Physical World Modeling</h3>
+            <p>PhysMind converts the dynamic scene into an executable 3D world by fitting continuous-time analytic dynamics to the recovered trajectories and meshes.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="results section-shell" id="results" aria-labelledby="results-title">
+        <div class="section-heading section-heading-wide">
+          <p class="section-index">Experiments</p>
+          <h2 id="results-title">Main Results</h2>
+          <p>PhysMind attains the highest overall accuracy among the evaluated methods on CLEVRER and Physion++.</p>
+        </div>
+
+        <article class="result-block" aria-labelledby="clevrer-title">
+          <div class="result-intro">
+            <h3 id="clevrer-title">Results on CLEVRER</h3>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="CLEVRER validation-subset accuracy table">
+            <table>
+              <caption>CLEVRER validation-subset accuracy (%). Per-question accuracy requires all options of a question to be correct.</caption>
+              <thead>
+                <tr>
+                  <th rowspan="2" scope="col">Method</th>
+                  <th colspan="2" scope="colgroup">Explanatory</th>
+                  <th colspan="2" scope="colgroup">Predictive</th>
+                  <th colspan="2" scope="colgroup">Counterfactual</th>
+                  <th colspan="2" scope="colgroup">Overall</th>
+                </tr>
+                <tr>
+                  <th scope="col">per ques.</th><th scope="col">per opt.</th>
+                  <th scope="col">per ques.</th><th scope="col">per opt.</th>
+                  <th scope="col">per ques.</th><th scope="col">per opt.</th>
+                  <th scope="col">per ques.</th><th scope="col">per opt.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="table-group"><th colspan="9" scope="rowgroup">Baselines</th></tr>
+                <tr><th scope="row">Random</th><td>7.19</td><td>49.33</td><td>25.40</td><td>49.71</td><td>9.75</td><td>50.02</td><td>11.26</td><td>49.69</td></tr>
+                <tr><th scope="row">Blind Gemini-3-Flash</th><td>27.00</td><td>64.64</td><td>24.68</td><td>48.92</td><td>10.07</td><td>50.13</td><td>19.21</td><td>56.31</td></tr>
+                <tr class="table-group"><th colspan="9" scope="rowgroup">Foundation VLMs</th></tr>
+                <tr><th scope="row">Qwen3-VL-235B-A22B</th><td>53.19</td><td>75.84</td><td>40.40</td><td>62.12</td><td>22.17</td><td>61.79</td><td>37.52</td><td>67.92</td></tr>
+                <tr><th scope="row">GLM-4.6V</th><td>39.33</td><td>73.75</td><td>63.64</td><td>66.74</td><td>24.31</td><td>58.70</td><td>36.68</td><td>66.02</td></tr>
+                <tr><th scope="row">Gemini-3-Flash</th><td>50.32</td><td>74.66</td><td>42.71</td><td>53.46</td><td>16.63</td><td>58.38</td><td>34.32</td><td>64.97</td></tr>
+                <tr><th scope="row">Gemini-3.1-Pro</th><td>60.90</td><td>79.17</td><td>61.76</td><td>71.28</td><td>25.37</td><td>63.50</td><td>45.47</td><td>71.06</td></tr>
+                <tr><th scope="row">GPT-4o</th><td>36.76</td><td>70.48</td><td>35.64</td><td>54.98</td><td>15.57</td><td>56.54</td><td>27.29</td><td>62.44</td></tr>
+                <tr><th scope="row">GPT-5.5</th><td><strong>77.21</strong></td><td><strong>89.55</strong></td><td><strong>85.71</strong></td><td><strong>90.69</strong></td><td><u>51.33</u></td><td><u>76.74</u></td><td><u>67.24</u></td><td><u>83.66</u></td></tr>
+                <tr class="table-group"><th colspan="9" scope="rowgroup">Training-Based Methods</th></tr>
+                <tr><th scope="row">VideoRFT</th><td>16.66</td><td>61.98</td><td>39.25</td><td>47.40</td><td>15.35</td><td>54.98</td><td>19.74</td><td>57.28</td></tr>
+                <tr><th scope="row">Video-R1</th><td>32.79</td><td>71.14</td><td>41.56</td><td>46.25</td><td>19.62</td><td>59.10</td><td>28.43</td><td>63.08</td></tr>
+                <tr><th scope="row">VideoThinker-R1</th><td>17.53</td><td>63.60</td><td>41.56</td><td>42.50</td><td>15.14</td><td>53.71</td><td>20.37</td><td>56.92</td></tr>
+                <tr><th scope="row">Chain-of-Frames</th><td>44.71</td><td>77.26</td><td><u>84.42</u></td><td><u>87.88</u></td><td>33.48</td><td>70.84</td><td>46.21</td><td>75.29</td></tr>
+                <tr class="table-group"><th colspan="9" scope="rowgroup">Training-Free Methods</th></tr>
+                <tr><th scope="row">VideoAgent</th><td>34.42</td><td>61.55</td><td>14.29</td><td>48.56</td><td>7.57</td><td>51.61</td><td>19.39</td><td>55.63</td></tr>
+                <tr><th scope="row">STAR</th><td>55.58</td><td>78.62</td><td>24.24</td><td>57.14</td><td>7.57</td><td>53.47</td><td>29.46</td><td>64.75</td></tr>
+                <tr class="ours"><th scope="row">PhysMind</th><td><u>76.97</u></td><td><u>87.38</u></td><td>66.96</td><td>82.32</td><td><strong>70.58</strong></td><td><strong>88.08</strong></td><td><strong>72.55</strong></td><td><strong>87.22</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="result-block" aria-labelledby="physion-title">
+          <div class="result-intro">
+            <h3 id="physion-title">Results on Physion++</h3>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Physion++ object contact prediction table">
+            <table>
+              <caption>Physion++ object contact prediction per-scene accuracy (%). Fric., Plat., and Coll. abbreviate friction, platform, and collision.</caption>
+              <thead><tr><th scope="col">Method</th><th scope="col">Fric. Plat.</th><th scope="col">Fric. Coll.</th><th scope="col">Bounce Plat.</th><th scope="col">Bounce Wall</th><th scope="col">Mass Coll.</th><th scope="col">Overall</th></tr></thead>
+              <tbody>
+                <tr class="table-group"><th colspan="7" scope="rowgroup">Baselines</th></tr>
+                <tr><th scope="row">Random</th><td>48.44</td><td>45.31</td><td>53.12</td><td>51.04</td><td>43.75</td><td>48.96</td></tr>
+                <tr><th scope="row">Blind Gemini-3-Flash</th><td>46.88</td><td>50.00</td><td>47.92</td><td>52.08</td><td>51.56</td><td>49.74</td></tr>
+                <tr class="table-group"><th colspan="7" scope="rowgroup">Foundation VLMs</th></tr>
+                <tr><th scope="row">Qwen3-VL-235B-A22B</th><td>48.44</td><td>43.75</td><td><u>56.25</u></td><td>50.00</td><td>42.19</td><td>48.96</td></tr>
+                <tr><th scope="row">Gemini-3-Flash</th><td><strong>56.25</strong></td><td>46.88</td><td>52.08</td><td>50.00</td><td>53.13</td><td>51.56</td></tr>
+                <tr><th scope="row">GPT-5.5</th><td>51.56</td><td><strong>65.62</strong></td><td>55.21</td><td><u>58.33</u></td><td><u>60.94</u></td><td><u>58.07</u></td></tr>
+                <tr class="table-group"><th colspan="7" scope="rowgroup">Training-Based Methods</th></tr>
+                <tr><th scope="row">Video-R1</th><td><u>54.69</u></td><td>53.13</td><td>51.04</td><td>45.83</td><td>53.13</td><td>51.04</td></tr>
+                <tr><th scope="row">Chain-of-Frames</th><td>48.44</td><td>51.56</td><td>50.00</td><td>51.04</td><td>50.00</td><td>50.26</td></tr>
+                <tr class="table-group"><th colspan="7" scope="rowgroup">Training-Free Methods</th></tr>
+                <tr class="ours"><th scope="row">PhysMind</th><td><u>54.69</u></td><td><u>64.06</u></td><td><strong>57.29</strong></td><td><strong>59.38</strong></td><td><strong>64.06</strong></td><td><strong>59.64</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="figure-section section-shell" aria-labelledby="cost-title">
+        <div class="section-heading section-heading-wide">
+          <h2 id="cost-title">Cost–Accuracy Trade-off</h2>
+          <p>PhysMind costs $0.01654 per question. It improves overall accuracy over GPT-5.5 by 5.31 points, while GPT-5.5 costs 6.30 times as much.</p>
+        </div>
+        <figure class="paper-figure">
+          <button class="figure-open" type="button" data-image="public/assets/images/3_token_cost.png" aria-label="Open image at full size">
+            <img src="public/assets/images/3_token_cost.png" alt="CLEVRER accuracy and token-derived API cost for explanatory, predictive, and counterfactual questions." width="10495" height="3929" loading="lazy">
+          </button>
+          <figcaption>API token-cost comparison on CLEVRER. Marker position shows per-question accuracy and average token-derived API cost for each reasoning category; bubble area reflects relative token cost. The vertical axis is logarithmic.</figcaption>
+        </figure>
+      </section>
+
+      <section class="figure-section section-shell" aria-labelledby="ablation-title">
+        <div class="section-heading section-heading-wide">
+          <h2 id="ablation-title">Ablation Studies</h2>
+          <p>Replacing analytic identification with fixed-step numerical integration produces the largest overall loss. Execution is specifically responsible for the counterfactual improvement.</p>
+        </div>
+        <figure class="paper-figure">
+          <button class="figure-open" type="button" data-image="public/assets/images/4_ablation.png" aria-label="Open image at full size">
+            <img src="public/assets/images/4_ablation.png" alt="Component and agent-VLM ablations on CLEVRER." width="5375" height="1358" loading="lazy">
+          </button>
+          <figcaption>Ablation studies on 100 CLEVRER scenes. Component ablations report per-question accuracy for each reasoning category and overall. Agent-VLM ablations compare direct CoT with PhysMind using overall per-question accuracy.</figcaption>
+        </figure>
+      </section>
+
+      <section class="figure-section section-shell" aria-labelledby="error-title">
+        <div class="section-heading section-heading-wide">
+          <h2 id="error-title">Error Analysis</h2>
+          <p>The four world-construction categories account for 92.31% of errors. Errors after valid artifacts are uncommon.</p>
+        </div>
+        <figure class="paper-figure">
+          <button class="figure-open" type="button" data-image="public/assets/images/5_error_analysis.png" aria-label="Open image at full size">
+            <img src="public/assets/images/5_error_analysis.png" alt="Failure category shares and representative failure modes in PhysMind." width="4416" height="1834" loading="lazy">
+          </button>
+          <figcaption>Manual error attribution on 100 CLEVRER scenes: category shares and representative failure modes.</figcaption>
+        </figure>
+      </section>
+
+      <section class="conclusion section-shell text-section" aria-labelledby="conclusion-title">
+        <div class="section-heading">
+          <p class="section-index">Paper</p>
+          <h2 id="conclusion-title">Conclusion</h2>
+        </div>
+        <p>PhysMind turns video into a reusable executable physical world without task-specific training. By coordinating dynamic scene reconstruction with analytic continuous-time system identification, it recovers persistent object geometry and motion, fits latent physical properties, and produces query-conditioned rollouts for explanatory, predictive, and counterfactual reasoning. Experiments on CLEVRER and Physion++ show consistent gains over direct CoT and strong VLM baselines, with the largest advantage on counterfactual questions. Component and agent-VLM ablations further support the roles of pose correction, analytic identification, and executable rollout.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>PhysMind: From Video to Executable Worlds for Training-Free Physical Reasoning</p>
+    </footer>
+
+    <dialog class="figure-dialog" aria-label="Full-size paper figure">
+      <button class="dialog-close" type="button">Close</button>
+      <img src="" alt="">
+    </dialog>
+  </body>
+</html>

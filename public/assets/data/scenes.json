@@ -1,0 +1,74 @@
+[
+  {
+    "dataset": "CLEVRER",
+    "name": "Explanatory",
+    "question": "What is not responsible for the purple sphere–cube collision?",
+    "rolloutAction": "Remove the yellow object",
+    "original": "public/assets/videos/clevrer/explanatory/scene_10017/original.mp4",
+    "swr": "public/assets/videos/clevrer/explanatory/scene_10017/dynamic_scene_reconstruction.mp4",
+    "rollout": "public/assets/videos/clevrer/explanatory/scene_10017/query_conditioned_physical_rollout.mp4"
+  },
+  {
+    "dataset": "CLEVRER",
+    "name": "Predictive",
+    "question": "What will happen next?",
+    "rolloutAction": "Continue the reconstructed world",
+    "original": "public/assets/videos/clevrer/predictive/scene_10059/original.mp4",
+    "swr": "public/assets/videos/clevrer/predictive/scene_10059/dynamic_scene_reconstruction.mp4",
+    "rollout": "public/assets/videos/clevrer/predictive/scene_10059/query_conditioned_physical_rollout.mp4"
+  },
+  {
+    "dataset": "CLEVRER",
+    "name": "Counterfactual",
+    "question": "Without the cylinder, what will happen?",
+    "rolloutAction": "Remove the cylinder",
+    "original": "public/assets/videos/clevrer/counterfactual/scene_10026/original.mp4",
+    "swr": "public/assets/videos/clevrer/counterfactual/scene_10026/dynamic_scene_reconstruction.mp4",
+    "rollout": "public/assets/videos/clevrer/counterfactual/scene_10026/query_conditioned_physical_rollout.mp4"
+  },
+  {
+    "dataset": "Physion++",
+    "name": "Mass Collision",
+    "question": "Will the red agent contact the yellow patient?",
+    "rolloutAction": "Continue after the curtain",
+    "original": "public/assets/videos/physionpp/mass_collision/scene_018/original.mp4",
+    "swr": "public/assets/videos/physionpp/mass_collision/scene_018/dynamic_scene_reconstruction.mp4",
+    "rollout": "public/assets/videos/physionpp/mass_collision/scene_018/query_conditioned_physical_rollout.mp4"
+  },
+  {
+    "dataset": "Physion++",
+    "name": "Friction Collision",
+    "question": "Will the red agent contact the yellow patient?",
+    "rolloutAction": "Roll the post-curtain state forward",
+    "original": "public/assets/videos/physionpp/friction_collision/scene_221/original.mp4",
+    "swr": "public/assets/videos/physionpp/friction_collision/scene_221/dynamic_scene_reconstruction.mp4",
+    "rollout": "public/assets/videos/physionpp/friction_collision/scene_221/query_conditioned_physical_rollout.mp4"
+  },
+  {
+    "dataset": "Physion++",
+    "name": "Friction Platform",
+    "question": "Will the red agent contact the yellow patient?",
+    "rolloutAction": "Continue the reconstructed trajectory",
+    "original": "public/assets/videos/physionpp/friction_platform/scene_351/original.mp4",
+    "swr": "public/assets/videos/physionpp/friction_platform/scene_351/dynamic_scene_reconstruction.mp4",
+    "rollout": "public/assets/videos/physionpp/friction_platform/scene_351/query_conditioned_physical_rollout.mp4"
+  },
+  {
+    "dataset": "Physion++",
+    "name": "Bouncy Wall",
+    "question": "Will the red agent contact the yellow patient?",
+    "rolloutAction": "Roll forward until stationary",
+    "original": "public/assets/videos/physionpp/bouncy_wall/scene_443/original.mp4",
+    "swr": "public/assets/videos/physionpp/bouncy_wall/scene_443/dynamic_scene_reconstruction.mp4",
+    "rollout": "public/assets/videos/physionpp/bouncy_wall/scene_443/query_conditioned_physical_rollout.mp4"
+  },
+  {
+    "dataset": "Physion++",
+    "name": "Bouncy Platform",
+    "question": "Will the red agent contact the yellow patient?",
+    "rolloutAction": "Roll forward to the configured horizon",
+    "original": "public/assets/videos/physionpp/bouncy_platform/scene_515/original.mp4",
+    "swr": "public/assets/videos/physionpp/bouncy_platform/scene_515/dynamic_scene_reconstruction.mp4",
+    "rollout": "public/assets/videos/physionpp/bouncy_platform/scene_515/query_conditioned_physical_rollout.mp4"
+  }
+]
