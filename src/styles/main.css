@@ -758,6 +758,21 @@ tbody u {
   text-underline-offset: 0.18rem;
 }
 
+.bibtex-code {
+  min-height: 8rem;
+  margin: var(--space-8) 0 0;
+  overflow-x: auto;
+  padding: var(--space-6);
+  border: 0.0625rem solid rgba(195, 208, 215, 0.3);
+  border-radius: var(--radius-md);
+  background: #08161d;
+  color: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
 .site-footer {
   padding: var(--space-8) var(--space-4);
   background: var(--color-ink);
