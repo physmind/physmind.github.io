@@ -202,10 +202,52 @@ h1 {
   display: block;
 }
 
-.authors {
+.author-block {
   margin: var(--space-8) 0 0;
+}
+
+.authors,
+.affiliations,
+.author-notes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
+}
+
+.authors {
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
   font-family: var(--font-mono);
   font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+.author-name,
+.affiliations span,
+.author-notes span {
+  white-space: nowrap;
+}
+
+.authors sup,
+.affiliations sup {
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+.affiliations {
+  gap: var(--space-1) var(--space-6);
+  margin-top: var(--space-3);
+  color: var(--color-muted);
+  font-size: 0.82rem;
+}
+
+.author-notes {
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-1);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
 }
 
 .project-links {
