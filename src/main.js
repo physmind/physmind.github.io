@@ -177,22 +177,58 @@ const bibtexCode = document.querySelector(".bibtex-code code");
 const bibtexCopyLabel = bibtexCopy?.querySelector(".bibtex-copy-label");
 let bibtexCopyReset;
 
+function copyWithSelection(text) {
+  const textArea = document.createElement("textarea");
+  textArea.className = "clipboard-fallback";
+  textArea.value = text;
+  textArea.setAttribute("readonly", "");
+  document.body.append(textArea);
+
+  let copied = false;
+
+  try {
+    textArea.select();
+    textArea.setSelectionRange(0, textArea.value.length);
+    copied = document.execCommand("copy");
+  } finally {
+    textArea.remove();
+  }
+
+  if (!copied) throw new Error("Clipboard copy command failed");
+}
+
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return;
+    } catch {
+      // Fall through to selection-based copying when clipboard permission is unavailable.
+    }
+  }
+
+  copyWithSelection(text);
+}
+
 if (bibtexCopy && bibtexCode && bibtexCopyLabel) {
   bibtexCopy.addEventListener("click", async () => {
     window.clearTimeout(bibtexCopyReset);
     bibtexCopy.classList.remove("is-copied", "is-error");
 
     try {
-      await navigator.clipboard.writeText(bibtexCode.textContent.trim());
+      await copyText(bibtexCode.textContent.trim());
       bibtexCopyLabel.textContent = "Copied";
+      bibtexCopy.setAttribute("aria-label", "BibTeX citation copied");
       bibtexCopy.classList.add("is-copied");
     } catch {
       bibtexCopyLabel.textContent = "Copy failed";
+      bibtexCopy.setAttribute("aria-label", "BibTeX citation copy failed");
       bibtexCopy.classList.add("is-error");
     }
 
     bibtexCopyReset = window.setTimeout(() => {
       bibtexCopyLabel.textContent = "Copy";
+      bibtexCopy.setAttribute("aria-label", "Copy BibTeX citation");
       bibtexCopy.classList.remove("is-copied", "is-error");
     }, 2000);
   });

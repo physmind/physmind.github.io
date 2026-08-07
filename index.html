@@ -10,8 +10,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="src/styles/main.css?v=20260805-author-links">
-    <script src="src/main.js" defer></script>
+    <link rel="stylesheet" href="src/styles/main.css?v=20260807-bibtex-copy">
+    <script src="src/main.js?v=20260807-bibtex-copy" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -262,7 +262,11 @@
           <h2 id="bibtex-title">BibTeX</h2>
         </div>
         <div class="bibtex-block">
-          <button class="bibtex-copy" type="button">
+          <button class="bibtex-copy" type="button" aria-label="Copy BibTeX citation">
+            <svg class="bibtex-copy-icon" viewBox="0 0 16 16" aria-hidden="true">
+              <rect x="5.5" y="5.5" width="7" height="7" rx="1"></rect>
+              <path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"></path>
+            </svg>
             <span class="bibtex-copy-label" aria-live="polite">Copy</span>
           </button>
           <pre class="bibtex-code" aria-label="BibTeX citation for PhysMind"><code>@misc{yang2026physmindvideoexecutableworlds,
