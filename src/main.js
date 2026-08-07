@@ -171,3 +171,29 @@ dialogClose.addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
+
+const bibtexCopy = document.querySelector(".bibtex-copy");
+const bibtexCode = document.querySelector(".bibtex-code code");
+const bibtexCopyLabel = bibtexCopy?.querySelector(".bibtex-copy-label");
+let bibtexCopyReset;
+
+if (bibtexCopy && bibtexCode && bibtexCopyLabel) {
+  bibtexCopy.addEventListener("click", async () => {
+    window.clearTimeout(bibtexCopyReset);
+    bibtexCopy.classList.remove("is-copied", "is-error");
+
+    try {
+      await navigator.clipboard.writeText(bibtexCode.textContent.trim());
+      bibtexCopyLabel.textContent = "Copied";
+      bibtexCopy.classList.add("is-copied");
+    } catch {
+      bibtexCopyLabel.textContent = "Copy failed";
+      bibtexCopy.classList.add("is-error");
+    }
+
+    bibtexCopyReset = window.setTimeout(() => {
+      bibtexCopyLabel.textContent = "Copy";
+      bibtexCopy.classList.remove("is-copied", "is-error");
+    }, 2000);
+  });
+}
