@@ -262,6 +262,15 @@ h1 {
   font-size: 0.72rem;
 }
 
+.conference-venue {
+  margin: var(--space-6) 0 0;
+  color: var(--color-blue);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
 .project-links {
   display: flex;
   flex-wrap: wrap;
